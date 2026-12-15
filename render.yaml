@@ -10,7 +10,7 @@ services:
     name: sigil-api
     runtime: docker
     plan: free
-    region: oregon
+    region: virginia
     dockerfilePath: ./api/Dockerfile
     dockerContext: ./api
     # Render assigns the port; the Dockerfile's own CMD hardcodes 8000.
