@@ -44,4 +44,4 @@ jobs:
           REDIS_URL: ${{ secrets.REDIS_URL }}
           SECRET_KEY: ${{ secrets.SECRET_KEY }}
           GITHUB_TOKEN: ${{ secrets.SIGIL_GITHUB_TOKEN }}
-        run: python scripts/seed.py --demo 20
+        run: python scripts/seed.py --demo --count 20
