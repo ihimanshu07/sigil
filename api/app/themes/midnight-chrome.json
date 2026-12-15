@@ -1,0 +1,78 @@
+{
+  "slug": "midnight-chrome",
+  "name": "Midnight Chrome",
+  "description": "Cold blue and brushed silver, the coast road after the sun has gone.",
+  "order": 4,
+  "unlock": {
+    "type": "default",
+    "label": "Available to everyone"
+  },
+  "palette": {
+    "bg": "#0a1022",
+    "panel": "#111a33",
+    "panelAlt": "#18243f",
+    "border": "#7dd3fc",
+    "borderInner": "#c7d2fe",
+    "accent": "#7dd3fc",
+    "accentSoft": "#bae6fd",
+    "accentWarm": "#818cf8",
+    "sun": "#e0e7ff",
+    "deep": "#0f1a33",
+    "text": "#eaf2ff",
+    "textMuted": "#93a7c4",
+    "statLabel": "#818cf8",
+    "statValue": "#eaf2ff",
+    "starOn": "#e0e7ff",
+    "starOff": "#28344f"
+  },
+  "gradients": {
+    "sky": [
+      "#0f1a33",
+      "#818cf8",
+      "#e0e7ff"
+    ],
+    "body": [
+      "#0a1022",
+      "#111a33"
+    ],
+    "rim": [
+      "#c7d2fe",
+      "#7dd3fc"
+    ]
+  },
+  "fonts": {
+    "display": "Oswald",
+    "displayWeight": 700,
+    "body": "Barlow",
+    "bodyWeight": 500,
+    "numerals": "Oswald"
+  },
+  "labels": {
+    "rating": "RTG",
+    "number": "NO.",
+    "crewSuffix": "CREW",
+    "watermark": "MIDNIGHT",
+    "brand": "SIGIL"
+  },
+  "texture": {
+    "type": "grid",
+    "opacity": 0.07,
+    "spacing": 18
+  },
+  "portrait": {
+    "filter": "duotone",
+    "duotoneDark": "#0a1022",
+    "duotoneLight": "#bae6fd",
+    "rim": "#7dd3fc",
+    "rimGlow": 0.4,
+    "sun": true,
+    "palms": true
+  },
+  "card": {
+    "cornerChamfer": 26,
+    "topArch": 14,
+    "pointDepth": 54,
+    "borderWidth": 9,
+    "innerLineWidth": 2
+  }
+}

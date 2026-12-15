@@ -1,0 +1,78 @@
+{
+  "slug": "dark-gold",
+  "name": "Dark Gold",
+  "description": "Near-black body with a brushed gold border.",
+  "order": 2,
+  "unlock": {
+    "type": "default",
+    "label": "Available to everyone"
+  },
+  "palette": {
+    "bg": "#10100c",
+    "panel": "#1b1a14",
+    "panelAlt": "#26241a",
+    "border": "#e8c14a",
+    "borderInner": "#f6e3a1",
+    "accent": "#e8c14a",
+    "accentSoft": "#f6e3a1",
+    "accentWarm": "#c99a2e",
+    "sun": "#f6e3a1",
+    "deep": "#2b2619",
+    "text": "#f8f3e2",
+    "textMuted": "#b3a983",
+    "statLabel": "#c99a2e",
+    "statValue": "#f8f3e2",
+    "starOn": "#f6e3a1",
+    "starOff": "#4a442f"
+  },
+  "gradients": {
+    "sky": [
+      "#2b2619",
+      "#c99a2e",
+      "#f6e3a1"
+    ],
+    "body": [
+      "#10100c",
+      "#1b1a14"
+    ],
+    "rim": [
+      "#f6e3a1",
+      "#c99a2e"
+    ]
+  },
+  "fonts": {
+    "display": "Oswald",
+    "displayWeight": 700,
+    "body": "Barlow",
+    "bodyWeight": 500,
+    "numerals": "Oswald"
+  },
+  "labels": {
+    "rating": "RTG",
+    "number": "NO.",
+    "crewSuffix": "CREW",
+    "watermark": "GOLD STANDARD",
+    "brand": "SIGIL"
+  },
+  "texture": {
+    "type": "scanlines",
+    "opacity": 0.05,
+    "spacing": 4
+  },
+  "portrait": {
+    "filter": "duotone",
+    "duotoneDark": "#2b2619",
+    "duotoneLight": "#f6e3a1",
+    "rim": "#e8c14a",
+    "rimGlow": 0.45,
+    "sun": true,
+    "palms": true
+  },
+  "card": {
+    "cornerChamfer": 34,
+    "topArch": 16,
+    "pointDepth": 58,
+    "borderWidth": 10,
+    "innerLineWidth": 2
+  }
+}

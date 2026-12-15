@@ -1,0 +1,78 @@
+{
+  "slug": "neon-sunset",
+  "name": "Neon Sunset",
+  "description": "The default livery. Pink border, orange inner line, deep purple body, sun and palms behind the portrait.",
+  "order": 1,
+  "unlock": {
+    "type": "default",
+    "label": "Available to everyone"
+  },
+  "palette": {
+    "bg": "#1a0f2e",
+    "panel": "#241640",
+    "panelAlt": "#2e1b50",
+    "border": "#ff3d8b",
+    "borderInner": "#ff9a3c",
+    "accent": "#ff3d8b",
+    "accentSoft": "#ff7ab0",
+    "accentWarm": "#ff9a3c",
+    "sun": "#ffd166",
+    "deep": "#3a1a5c",
+    "text": "#ffe9f3",
+    "textMuted": "#c9a7d9",
+    "statLabel": "#ff9a3c",
+    "statValue": "#ffe9f3",
+    "starOn": "#ffd166",
+    "starOff": "#5a3a78"
+  },
+  "gradients": {
+    "sky": [
+      "#3a1a5c",
+      "#ff3d8b",
+      "#ff9a3c"
+    ],
+    "body": [
+      "#1a0f2e",
+      "#241640"
+    ],
+    "rim": [
+      "#ff9a3c",
+      "#ff3d8b"
+    ]
+  },
+  "fonts": {
+    "display": "Oswald",
+    "displayWeight": 700,
+    "body": "Barlow",
+    "bodyWeight": 500,
+    "numerals": "Oswald"
+  },
+  "labels": {
+    "rating": "RTG",
+    "number": "NO.",
+    "crewSuffix": "CREW",
+    "watermark": "NEON COAST",
+    "brand": "SIGIL"
+  },
+  "texture": {
+    "type": "scanlines",
+    "opacity": 0.07,
+    "spacing": 3
+  },
+  "portrait": {
+    "filter": "duotone",
+    "duotoneDark": "#3a1a5c",
+    "duotoneLight": "#ff7ab0",
+    "rim": "#ff9a3c",
+    "rimGlow": 0.55,
+    "sun": true,
+    "palms": true
+  },
+  "card": {
+    "cornerChamfer": 34,
+    "topArch": 16,
+    "pointDepth": 58,
+    "borderWidth": 10,
+    "innerLineWidth": 2
+  }
+}

@@ -1,0 +1,42 @@
+# fly deploy -c infra/fly/api.toml
+app = "sigil-api"
+primary_region = "lhr"
+
+[build]
+  dockerfile = "../../api/Dockerfile"
+
+[env]
+  ENVIRONMENT = "production"
+  LOG_LEVEL = "INFO"
+  PORT = "8000"
+  # Set the rest with `fly secrets set`:
+  #   SECRET_KEY, GITHUB_TOKEN, GITHUB_OAUTH_CLIENT_ID,
+  #   GITHUB_OAUTH_CLIENT_SECRET, REDIS_URL
+  # DATABASE_URL is injected by `fly postgres attach`.
+  PUBLIC_WEB_URL = "https://sigil.example"
+  PUBLIC_API_URL = "https://api.sigil.example"
+  CORS_ORIGINS = "https://sigil.example"
+  GITHUB_OAUTH_REDIRECT_URI = "https://api.sigil.example/api/v1/auth/github/callback"
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  # Keep one warm: a cold start on a README's card image is a broken image.
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "20s"
+    method = "GET"
+    path = "/health/live"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+
+# Migrations run before the new version takes traffic.
+[deploy]
+  release_command = "alembic upgrade head"

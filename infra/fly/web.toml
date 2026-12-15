@@ -1,0 +1,42 @@
+# fly deploy -c infra/fly/web.toml \
+#   --build-arg NEXT_PUBLIC_API_URL=https://api.sigil.example \
+#   --build-arg NEXT_PUBLIC_SITE_URL=https://sigil.example
+#
+# The two NEXT_PUBLIC_ values are baked into the client bundle at build time,
+# so they are build arguments rather than secrets — and changing them needs a
+# rebuild, not a restart.
+app = "sigil-web"
+primary_region = "lhr"
+
+[build]
+  dockerfile = "../../web/Dockerfile"
+
+  [build.args]
+    NEXT_PUBLIC_API_URL = "https://api.sigil.example"
+    NEXT_PUBLIC_SITE_URL = "https://sigil.example"
+
+[env]
+  NODE_ENV = "production"
+  PORT = "3000"
+  # Server-side calls go straight to the API over the private network.
+  INTERNAL_API_URL = "http://sigil-api.internal:8000"
+  NEXT_PUBLIC_API_URL = "https://api.sigil.example"
+  NEXT_PUBLIC_SITE_URL = "https://sigil.example"
+
+[http_service]
+  internal_port = 3000
+  force_https = true
+  auto_stop_machines = "suspend"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "30s"
+    timeout = "5s"
+    grace_period = "25s"
+    method = "GET"
+    path = "/"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "1gb"

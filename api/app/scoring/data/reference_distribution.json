@@ -1,0 +1,48 @@
+{
+  "version": "1.0.0",
+  "source": "bootstrap-prior",
+  "note": "Deciles (p0..p100) for every metric the scoring modules read. These are a prior, used only until SCORE_MIN_POPULATION real snapshots exist; after that the worker replaces them with quantiles measured from score_snapshots.raw_metrics. Replacing this file changes no code.",
+  "population_size": 0,
+  "quantiles": [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100],
+  "breakpoints": {
+    "contributions_capped":        [0, 5, 25, 70, 150, 280, 480, 760, 1150, 1800, 4000],
+    "commits_12mo":                [0, 2, 15, 50, 110, 210, 370, 600, 950, 1600, 5000],
+    "active_days":                 [0, 3, 10, 25, 50, 90, 140, 200, 260, 320, 365],
+    "active_weeks":                [0, 1, 3, 7, 12, 18, 26, 34, 42, 48, 52],
+    "longest_streak":              [0, 1, 2, 4, 7, 12, 20, 35, 60, 120, 365],
+    "current_streak":              [0, 0, 0, 1, 2, 3, 5, 9, 16, 35, 365],
+    "mean_active_day":             [0, 1, 1.4, 1.9, 2.4, 3.0, 3.8, 4.8, 6.2, 8.5, 20],
+    "consistency_index":           [0, 0.12, 0.2, 0.28, 0.35, 0.42, 0.5, 0.58, 0.67, 0.78, 1.0],
+
+    "prs_merged_estimated":        [0, 0, 1, 2, 5, 10, 20, 40, 80, 180, 1500],
+    "prs_merged_external":         [0, 0, 0, 1, 2, 4, 9, 18, 40, 100, 1000],
+    "prs_merged_popular":          [0, 0, 0, 0, 0, 0, 1, 2, 5, 15, 200],
+    "pr_merge_rate":               [0, 0, 0.33, 0.5, 0.6, 0.7, 0.8, 0.87, 0.93, 1.0, 1.0],
+    "pr_size_balance":             [0, 0, 0.1, 0.25, 0.4, 0.52, 0.63, 0.73, 0.82, 0.9, 1.0],
+    "pr_external_ratio":           [0, 0, 0, 0.1, 0.22, 0.35, 0.5, 0.65, 0.8, 0.95, 1.0],
+
+    "review_contributions_12mo":   [0, 0, 0, 1, 3, 8, 18, 40, 90, 250, 5000],
+    "review_repos_count":          [0, 0, 0, 1, 1, 2, 3, 5, 8, 15, 100],
+    "issue_contributions_12mo":    [0, 0, 1, 2, 5, 10, 20, 38, 75, 170, 2000],
+    "discussion_comments":         [0, 0, 0, 0, 0, 1, 2, 5, 12, 40, 2000],
+
+    "repos_substantial":           [0, 1, 2, 4, 7, 11, 16, 24, 35, 55, 300],
+    "disk_usage_max_kb":           [0, 60, 300, 900, 2200, 5000, 11000, 25000, 60000, 180000, 2000000],
+    "commits_in_top_repo":         [0, 5, 15, 35, 70, 130, 230, 420, 800, 1800, 50000],
+    "language_count":              [0, 1, 1, 2, 3, 4, 5, 6, 8, 10, 25],
+    "repos_contributed_to":        [0, 0, 1, 2, 3, 5, 8, 13, 22, 45, 500],
+    "commit_repos_count":          [0, 1, 2, 3, 5, 7, 10, 14, 20, 30, 100],
+
+    "stars_total":                 [0, 0, 1, 3, 8, 20, 50, 130, 400, 1600, 100000],
+    "stars_max":                   [0, 0, 1, 2, 5, 12, 30, 75, 230, 900, 80000],
+    "forks_total":                 [0, 0, 0, 1, 3, 7, 16, 40, 120, 500, 30000],
+    "followers":                   [0, 0, 1, 3, 7, 15, 32, 70, 170, 600, 100000],
+
+    "foreign_issues_on_own_repos": [0, 0, 0, 0, 1, 2, 5, 13, 40, 160, 20000],
+    "sponsors":                    [0, 0, 0, 0, 0, 0, 0, 0, 1, 3, 500],
+    "discussions_started":         [0, 0, 0, 0, 0, 0, 0, 1, 2, 6, 500],
+    "account_age_years":           [0, 0.5, 1.2, 2.0, 3.0, 4.5, 6.0, 7.5, 9.0, 11.0, 18.0],
+    "gists":                       [0, 0, 0, 0, 1, 2, 4, 8, 16, 40, 2000],
+    "organizations_count":         [0, 0, 0, 0, 1, 1, 1, 2, 3, 4, 5]
+  }
+}

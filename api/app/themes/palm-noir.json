@@ -1,0 +1,78 @@
+{
+  "slug": "palm-noir",
+  "name": "Palm Noir",
+  "description": "One colour, no sun: ink, bone and a single hard rim light.",
+  "order": 6,
+  "unlock": {
+    "type": "default",
+    "label": "Available to everyone"
+  },
+  "palette": {
+    "bg": "#0d0b10",
+    "panel": "#15121a",
+    "panelAlt": "#1e1a26",
+    "border": "#e7e2ee",
+    "borderInner": "#9a93a8",
+    "accent": "#e7e2ee",
+    "accentSoft": "#b9b2c6",
+    "accentWarm": "#8d8599",
+    "sun": "#f4f1f8",
+    "deep": "#15121a",
+    "text": "#f4f1f8",
+    "textMuted": "#8d8599",
+    "statLabel": "#b9b2c6",
+    "statValue": "#f4f1f8",
+    "starOn": "#f4f1f8",
+    "starOff": "#2e2938"
+  },
+  "gradients": {
+    "sky": [
+      "#15121a",
+      "#5c5668",
+      "#e7e2ee"
+    ],
+    "body": [
+      "#0d0b10",
+      "#15121a"
+    ],
+    "rim": [
+      "#f4f1f8",
+      "#8d8599"
+    ]
+  },
+  "fonts": {
+    "display": "Oswald",
+    "displayWeight": 700,
+    "body": "Barlow",
+    "bodyWeight": 500,
+    "numerals": "Oswald"
+  },
+  "labels": {
+    "rating": "RTG",
+    "number": "NO.",
+    "crewSuffix": "CREW",
+    "watermark": "NOIR",
+    "brand": "SIGIL"
+  },
+  "texture": {
+    "type": "grid",
+    "opacity": 0.05,
+    "spacing": 22
+  },
+  "portrait": {
+    "filter": "duotone",
+    "duotoneDark": "#0d0b10",
+    "duotoneLight": "#e7e2ee",
+    "rim": "#f4f1f8",
+    "rimGlow": 0.3,
+    "sun": false,
+    "palms": true
+  },
+  "card": {
+    "cornerChamfer": 26,
+    "topArch": 14,
+    "pointDepth": 54,
+    "borderWidth": 9,
+    "innerLineWidth": 2
+  }
+}

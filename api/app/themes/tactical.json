@@ -1,0 +1,78 @@
+{
+  "slug": "tactical",
+  "name": "Tactical",
+  "description": "Flat slate and signal green.",
+  "order": 3,
+  "unlock": {
+    "type": "default",
+    "label": "Available to everyone"
+  },
+  "palette": {
+    "bg": "#0e1613",
+    "panel": "#15211d",
+    "panelAlt": "#1d2d27",
+    "border": "#4ade80",
+    "borderInner": "#a7f3c0",
+    "accent": "#4ade80",
+    "accentSoft": "#a7f3c0",
+    "accentWarm": "#22c55e",
+    "sun": "#d9f99d",
+    "deep": "#13241e",
+    "text": "#e8fff4",
+    "textMuted": "#8fb8a4",
+    "statLabel": "#22c55e",
+    "statValue": "#e8fff4",
+    "starOn": "#d9f99d",
+    "starOff": "#2f4a3d"
+  },
+  "gradients": {
+    "sky": [
+      "#13241e",
+      "#22c55e",
+      "#d9f99d"
+    ],
+    "body": [
+      "#0e1613",
+      "#15211d"
+    ],
+    "rim": [
+      "#a7f3c0",
+      "#22c55e"
+    ]
+  },
+  "fonts": {
+    "display": "Barlow Condensed",
+    "displayWeight": 700,
+    "body": "Barlow",
+    "bodyWeight": 500,
+    "numerals": "Barlow Condensed"
+  },
+  "labels": {
+    "rating": "RTG",
+    "number": "ID.",
+    "crewSuffix": "UNIT",
+    "watermark": "FIELD ISSUE",
+    "brand": "SIGIL"
+  },
+  "texture": {
+    "type": "grid",
+    "opacity": 0.08,
+    "spacing": 16
+  },
+  "portrait": {
+    "filter": "duotone",
+    "duotoneDark": "#13241e",
+    "duotoneLight": "#a7f3c0",
+    "rim": "#4ade80",
+    "rimGlow": 0.35,
+    "sun": false,
+    "palms": false
+  },
+  "card": {
+    "cornerChamfer": 20,
+    "topArch": 8,
+    "pointDepth": 44,
+    "borderWidth": 8,
+    "innerLineWidth": 2
+  }
+}

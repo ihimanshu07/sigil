@@ -1,0 +1,22 @@
+# fly deploy -c infra/fly/worker.toml
+#
+# No http_service: the worker takes no inbound traffic. It must not be allowed
+# to stop — if it does, cards stop refreshing and the weekly league never rolls
+# over, and nothing in the UI says so.
+app = "sigil-worker"
+primary_region = "lhr"
+
+[build]
+  dockerfile = "../../worker/Dockerfile"
+
+[env]
+  ENVIRONMENT = "production"
+  LOG_LEVEL = "INFO"
+
+[processes]
+  worker = "arq worker.main.WorkerSettings"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "512mb"
+  processes = ["worker"]

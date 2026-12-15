@@ -1,0 +1,78 @@
+{
+  "slug": "desert-highway",
+  "name": "Desert Highway",
+  "description": "Burnt orange, sand and heat haze, a long way inland.",
+  "order": 7,
+  "unlock": {
+    "type": "default",
+    "label": "Available to everyone"
+  },
+  "palette": {
+    "bg": "#1d1008",
+    "panel": "#2a1a0d",
+    "panelAlt": "#3a2512",
+    "border": "#f97316",
+    "borderInner": "#fcd34d",
+    "accent": "#f97316",
+    "accentSoft": "#fdba74",
+    "accentWarm": "#fcd34d",
+    "sun": "#fef3c7",
+    "deep": "#2a1a0d",
+    "text": "#fff7ed",
+    "textMuted": "#c2a383",
+    "statLabel": "#fcd34d",
+    "statValue": "#fff7ed",
+    "starOn": "#fef3c7",
+    "starOff": "#4a3321"
+  },
+  "gradients": {
+    "sky": [
+      "#2a1a0d",
+      "#f97316",
+      "#fef3c7"
+    ],
+    "body": [
+      "#1d1008",
+      "#2a1a0d"
+    ],
+    "rim": [
+      "#fcd34d",
+      "#f97316"
+    ]
+  },
+  "fonts": {
+    "display": "Oswald",
+    "displayWeight": 700,
+    "body": "Barlow",
+    "bodyWeight": 500,
+    "numerals": "Oswald"
+  },
+  "labels": {
+    "rating": "RTG",
+    "number": "NO.",
+    "crewSuffix": "CREW",
+    "watermark": "HIGHWAY",
+    "brand": "SIGIL"
+  },
+  "texture": {
+    "type": "grid",
+    "opacity": 0.07,
+    "spacing": 16
+  },
+  "portrait": {
+    "filter": "duotone",
+    "duotoneDark": "#1d1008",
+    "duotoneLight": "#fdba74",
+    "rim": "#f97316",
+    "rimGlow": 0.42,
+    "sun": true,
+    "palms": true
+  },
+  "card": {
+    "cornerChamfer": 26,
+    "topArch": 14,
+    "pointDepth": 54,
+    "borderWidth": 9,
+    "innerLineWidth": 2
+  }
+}

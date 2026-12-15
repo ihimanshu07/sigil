@@ -1,0 +1,51 @@
+# Overlay for a single-host production deployment:
+#
+#   docker compose -f docker-compose.yml -f infra/docker-compose.prod.yml up -d
+#
+# What it changes: the database and cache stop publishing ports to the host,
+# every service restarts on failure, and each one gets a memory ceiling so a
+# runaway container cannot take the host down with it.
+services:
+  db:
+    ports: []
+    restart: always
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+
+  redis:
+    ports: []
+    restart: always
+    command: ["redis-server", "--maxmemory", "256mb", "--maxmemory-policy", "allkeys-lru"]
+    deploy:
+      resources:
+        limits:
+          memory: 320m
+
+  api:
+    restart: always
+    environment:
+      ENVIRONMENT: production
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+
+  worker:
+    restart: always
+    environment:
+      ENVIRONMENT: production
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+
+  web:
+    restart: always
+    environment:
+      NODE_ENV: production
+    deploy:
+      resources:
+        limits:
+          memory: 768m

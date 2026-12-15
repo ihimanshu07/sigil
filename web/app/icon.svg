@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" role="img" aria-label="Sigil">
+  <title>Sigil</title>
+  <defs>
+    <!-- Neon sunset: hot pink at the top of the disc burning down to amber. -->
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff3d8b"/>
+      <stop offset="55%" stop-color="#ff7a3c"/>
+      <stop offset="100%" stop-color="#ffd166"/>
+    </linearGradient>
+    <!-- The sun is clipped so the slats read as cut-outs, not drawn lines. -->
+    <clipPath id="disc">
+      <circle cx="16" cy="15" r="9"/>
+    </clipPath>
+  </defs>
+
+  <rect width="32" height="32" rx="7" fill="#1a0f2e"/>
+
+  <g clip-path="url(#disc)">
+    <circle cx="16" cy="15" r="9" fill="url(#sun)"/>
+    <!-- Slats widen as they fall, the way a sun dissolves into a horizon. -->
+    <rect x="6" y="15.6" width="20" height="1" fill="#1a0f2e"/>
+    <rect x="6" y="18.1" width="20" height="1.4" fill="#1a0f2e"/>
+    <rect x="6" y="21.2" width="20" height="1.9" fill="#1a0f2e"/>
+  </g>
+
+  <!-- Horizon. -->
+  <rect x="4" y="24.2" width="24" height="1" rx="0.5" fill="#ff3d8b"/>
+
+  <!-- One palm, kept to a trunk and three fronds so it survives 16px. -->
+  <g fill="none" stroke="#1a0f2e" stroke-width="1.6" stroke-linecap="round">
+    <path d="M23 24.2 Q22.6 18.5 23.4 15.2"/>
+  </g>
+  <g fill="none" stroke="#2b1b47" stroke-width="1.5" stroke-linecap="round">
+    <path d="M23.4 15.2 Q20.6 14.6 19.4 16.8"/>
+    <path d="M23.4 15.2 Q26.4 14.4 27.4 16.6"/>
+    <path d="M23.4 15.2 Q23.8 12.9 26 12.2"/>
+  </g>
+</svg>

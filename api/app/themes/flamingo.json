@@ -1,0 +1,78 @@
+{
+  "slug": "flamingo",
+  "name": "Flamingo",
+  "description": "Hot pink over bone white, turned all the way up.",
+  "order": 5,
+  "unlock": {
+    "type": "default",
+    "label": "Available to everyone"
+  },
+  "palette": {
+    "bg": "#2a0a1e",
+    "panel": "#3b0f2a",
+    "panelAlt": "#4d1537",
+    "border": "#ff4d9d",
+    "borderInner": "#ffe4ef",
+    "accent": "#ff4d9d",
+    "accentSoft": "#ff9ac4",
+    "accentWarm": "#ffb3c7",
+    "sun": "#fff1f5",
+    "deep": "#3b0f2a",
+    "text": "#fff1f5",
+    "textMuted": "#d9a3bd",
+    "statLabel": "#ffb3c7",
+    "statValue": "#fff1f5",
+    "starOn": "#fff1f5",
+    "starOff": "#5d2342"
+  },
+  "gradients": {
+    "sky": [
+      "#3b0f2a",
+      "#ff4d9d",
+      "#fff1f5"
+    ],
+    "body": [
+      "#2a0a1e",
+      "#3b0f2a"
+    ],
+    "rim": [
+      "#ffe4ef",
+      "#ff4d9d"
+    ]
+  },
+  "fonts": {
+    "display": "Oswald",
+    "displayWeight": 700,
+    "body": "Barlow",
+    "bodyWeight": 500,
+    "numerals": "Oswald"
+  },
+  "labels": {
+    "rating": "RTG",
+    "number": "NO.",
+    "crewSuffix": "CREW",
+    "watermark": "FLAMINGO",
+    "brand": "SIGIL"
+  },
+  "texture": {
+    "type": "scanline",
+    "opacity": 0.06,
+    "spacing": 5
+  },
+  "portrait": {
+    "filter": "duotone",
+    "duotoneDark": "#2a0a1e",
+    "duotoneLight": "#ff9ac4",
+    "rim": "#ff4d9d",
+    "rimGlow": 0.5,
+    "sun": true,
+    "palms": true
+  },
+  "card": {
+    "cornerChamfer": 26,
+    "topArch": 14,
+    "pointDepth": 54,
+    "borderWidth": 9,
+    "innerLineWidth": 2
+  }
+}

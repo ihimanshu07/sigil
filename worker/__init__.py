@@ -1,0 +1,1 @@
+"""Sigil background worker."""
