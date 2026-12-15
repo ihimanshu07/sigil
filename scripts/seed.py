@@ -91,6 +91,12 @@ def configure_for_host() -> None:
     if in_container():
         return
 
+    # An explicit DATABASE_URL means this is pointed at a real deployment --
+    # CI, or a managed database like Neon -- not at the local Compose stack.
+    # Rewriting it to localhost there is how you silently seed nothing.
+    if os.environ.get("DATABASE_URL"):
+        return
+
     db_port = os.environ.get("DB_HOST_PORT", "5432")
     user = os.environ.get("POSTGRES_USER", "sigil")
     password = os.environ.get("POSTGRES_PASSWORD", "sigil")
