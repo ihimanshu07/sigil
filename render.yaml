@@ -13,15 +13,18 @@ services:
     region: virginia
     dockerfilePath: ./api/Dockerfile
     dockerContext: .
-    # Render assigns the port; the Dockerfile's own CMD hardcodes 8000.
-    # Wrapped in a shell so $PORT is expanded rather than passed literally.
-    dockerCommand: sh -c "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    # No dockerCommand: the Dockerfile's own CMD already serves uvicorn on
+    # 8000, and PORT below tells Render to route there. Overriding it meant
+    # fighting Render's argv quoting for no gain.
     healthCheckPath: /health
     envVars:
       - key: ENVIRONMENT
         value: production
       - key: LOG_LEVEL
         value: INFO
+      # Must match the port the Dockerfile's CMD binds.
+      - key: PORT
+        value: "8000"
       # Set these in the Render dashboard (sync: false keeps them out of git).
       - key: SECRET_KEY
         sync: false
