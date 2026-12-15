@@ -12,9 +12,10 @@ services:
     plan: free
     region: virginia
     dockerfilePath: ./api/Dockerfile
-    dockerContext: ./api
+    dockerContext: .
     # Render assigns the port; the Dockerfile's own CMD hardcodes 8000.
-    dockerCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    # Wrapped in a shell so $PORT is expanded rather than passed literally.
+    dockerCommand: sh -c "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
     healthCheckPath: /health
     envVars:
       - key: ENVIRONMENT
