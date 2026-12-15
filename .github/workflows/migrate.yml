@@ -1,0 +1,47 @@
+# Run database migrations and seed the demo deck.
+#
+# Render's free instances have no shell and no pre-deploy command, so this is
+# how the schema gets applied. Triggered by hand, never automatically: a
+# migration should be a decision, not a side effect of pushing.
+name: Database
+
+on:
+  workflow_dispatch:
+    inputs:
+      seed_demo:
+        description: Also seed 20 demo profiles (needed for the landing deck)
+        type: boolean
+        default: false
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - run: pip install ./api
+
+      - name: alembic upgrade head
+        working-directory: api
+        env:
+          ENVIRONMENT: production
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          REDIS_URL: ${{ secrets.REDIS_URL }}
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+        run: alembic upgrade head
+
+      # scripts/ lives at the repository root, not under api/.
+      - name: Seed the demo deck
+        if: ${{ inputs.seed_demo }}
+        env:
+          ENVIRONMENT: production
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          REDIS_URL: ${{ secrets.REDIS_URL }}
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+          GITHUB_TOKEN: ${{ secrets.SIGIL_GITHUB_TOKEN }}
+        run: python scripts/seed.py --demo 20

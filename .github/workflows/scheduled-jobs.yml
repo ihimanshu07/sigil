@@ -1,0 +1,71 @@
+# The free stand-in for the ARQ worker.
+#
+# Render's background workers are paid-only, so the worker's cron jobs run here
+# instead. Same functions, same schedule shape — only the trigger differs.
+# GitHub Actions is free for public repositories.
+name: Scheduled jobs
+
+on:
+  schedule:
+    # Refresh stale cards twice an hour. Also keeps the free API instance warm,
+    # which is why this is the most frequent job.
+    - cron: '7,37 * * * *'
+    # Rebuild percentile breakpoints nightly, so "top 10%" stays honest.
+    - cron: '15 3 * * *'
+    # Weekly snapshot, for the twelve-week trend on each card.
+    - cron: '5 23 * * 6'
+  workflow_dispatch:
+    inputs:
+      job:
+        description: Which job to run
+        required: true
+        default: refresh_stale_profiles
+        type: choice
+        options:
+          - refresh_stale_profiles
+          - recompute_population
+          - weekly_snapshot
+          - rollover_season
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Installs the `app` package. `worker` is not part of it, so the job
+      # step runs from the repository root where `worker/` is importable.
+      - name: Install the API package
+        run: pip install ./api
+
+      - name: Pick the job for this trigger
+        id: pick
+        run: |
+          case "${{ github.event.schedule }}" in
+            "15 3 * * *")  echo "job=recompute_population" >> "$GITHUB_OUTPUT" ;;
+            "5 23 * * 6")  echo "job=weekly_snapshot"      >> "$GITHUB_OUTPUT" ;;
+            "7,37 * * * *") echo "job=refresh_stale_profiles" >> "$GITHUB_OUTPUT" ;;
+            *) echo "job=${{ inputs.job }}" >> "$GITHUB_OUTPUT" ;;
+          esac
+
+      - name: Run it
+        env:
+          ENVIRONMENT: production
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          REDIS_URL: ${{ secrets.REDIS_URL }}
+          GITHUB_TOKEN: ${{ secrets.SIGIL_GITHUB_TOKEN }}
+          SECRET_KEY: ${{ secrets.SECRET_KEY }}
+          JOB: ${{ steps.pick.outputs.job }}
+        run: |
+          python - <<'PY'
+          import asyncio, os, importlib
+          name = os.environ["JOB"]
+          job = getattr(importlib.import_module("worker.tasks"), name)
+          # The jobs take an ARQ context they do not read, so {} is enough.
+          print(name, "->", asyncio.run(job({})))
+          PY

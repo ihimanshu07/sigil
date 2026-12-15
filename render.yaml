@@ -1,0 +1,48 @@
+# Render blueprint for the Sigil API, on the free instance type.
+#
+# Free instances sleep after 15 minutes idle and cold-start in about a minute,
+# and they cannot run a pre-deploy command, so migrations and the scheduled
+# jobs live in .github/workflows/ instead of here. Postgres and Redis are not
+# declared: Render's free Postgres expires, so the blueprint expects Neon and
+# Upstash, both of which stay free, via DATABASE_URL and REDIS_URL.
+services:
+  - type: web
+    name: sigil-api
+    runtime: docker
+    plan: free
+    region: oregon
+    dockerfilePath: ./api/Dockerfile
+    dockerContext: ./api
+    # Render assigns the port; the Dockerfile's own CMD hardcodes 8000.
+    dockerCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: ENVIRONMENT
+        value: production
+      - key: LOG_LEVEL
+        value: INFO
+      # Set these in the Render dashboard (sync: false keeps them out of git).
+      - key: SECRET_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: GITHUB_OAUTH_CLIENT_ID
+        sync: false
+      - key: GITHUB_OAUTH_CLIENT_SECRET
+        sync: false
+      - key: PUBLIC_WEB_URL
+        sync: false
+      - key: PUBLIC_API_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: GITHUB_OAUTH_REDIRECT_URI
+        sync: false
+      - key: RATE_LIMIT_PER_IP_PER_MINUTE
+        value: "30"
+      - key: RATE_LIMIT_SCOUT_PER_IP_PER_HOUR
+        value: "20"
